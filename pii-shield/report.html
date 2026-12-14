@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AI Data Protection Report</title>
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    body { background: #fff; }
+    main { max-width: 760px; }
+    header { border-bottom: 2px solid var(--ink); padding-bottom: 12px; margin-bottom: 20px; }
+    .meta { color: var(--muted); }
+    .sig { display:grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px; }
+    .sig div { border-top: 1px solid var(--ink); padding-top: 4px; color: var(--muted); font-size: 12px; }
+    .noprint { margin-bottom: 20px; display:flex; gap:8px; align-items:center; }
+    section { border: 0; padding: 0; margin-bottom: 24px; }
+    @media print { .noprint { display:none } main { padding: 0 } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="noprint">
+    <label>Month <select id="month"></select></label>
+    <button class="primary" id="print">Print / Save as PDF</button>
+  </div>
+  <header>
+    <h1>AI Data Protection Report</h1>
+    <div class="meta"><span id="firm"></span> · <span id="period"></span> · Device report generated <span id="gen"></span></div>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section>
+    <h2>Sensitive data kept out of AI tools, by type</h2>
+    <table id="byType"></table>
+  </section>
+
+  <section>
+    <h2>By AI service</h2>
+    <table id="bySite"></table>
+  </section>
+
+  <section>
+    <h2>Control description</h2>
+    <p>A browser safeguard (PII Shield v<span id="ver"></span>) is installed on this workstation. When text is pasted into a generative AI service, it detects Social Security numbers, ITINs, EINs, bank routing and account numbers, payment card numbers, dates of birth, contact details and listed client names. It replaces them with placeholders before the text reaches the service. Typed sensitive data triggers a warning, and sending is blocked until it is redacted. Detection runs locally. This report and the underlying log record counts only, not the redacted values.</p>
+    <p class="muted">This report is evidence to support your Written Information Security Plan (WISP) and your safeguards under the FTC Safeguards Rule. It does not by itself establish compliance with any law or regulation. Automated detection can miss data in unusual formats, images or attachments. Keep staff training and review procedures in place.</p>
+  </section>
+
+  <div class="sig"><div>Reviewed by (name, title)</div><div>Date</div></div>
+</main>
+<script src="detectors.js"></script>
+<script src="report.js"></script>
+</body>
+</html>

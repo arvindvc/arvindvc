@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    body { width: 280px; background: #fff; }
+    .p { padding: 16px; }
+    .top { display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px; }
+    .big { font-size: 32px; font-weight: 600; line-height: 1; }
+  </style>
+</head>
+<body>
+<div class="p">
+  <div class="top"><b>🛡 PII Shield</b>
+    <label><input type="checkbox" id="enabled"> On</label>
+  </div>
+  <div class="big" id="count">0</div>
+  <div class="muted">items kept out of AI tools this month</div>
+  <div class="actions"><button class="primary" id="open">Settings &amp; report</button></div>
+</div>
+<script src="detectors.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

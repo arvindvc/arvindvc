@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Fake chat</title></head>
+<body>
+  <!-- plain textarea, like many chat UIs -->
+  <textarea id="ta" rows="4" cols="60"></textarea>
+  <!-- rich editor that, like ProseMirror, handles paste itself -->
+  <div id="pm" contenteditable="true" style="border:1px solid #ccc;min-height:40px"></div>
+  <!-- assistant reply area -->
+  <div id="reply"></div>
+  <script>
+    const pm = document.getElementById('pm');
+    window.sent = [];
+    pm.addEventListener('paste', (e) => {
+      e.preventDefault();
+      const t = e.clipboardData.getData('text/plain');
+      const sel = getSelection();
+      if (sel.rangeCount && pm.contains(sel.anchorNode)) {
+        const r = sel.getRangeAt(0);
+        r.deleteContents();
+        r.insertNode(document.createTextNode(t));
+        r.collapse(false);
+      } else pm.append(t);
+    });
+    for (const el of [pm, document.getElementById('ta')]) {
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          window.sent.push(el.value ?? el.innerText);
+        }
+      });
+    }
+  </script>
+</body></html>

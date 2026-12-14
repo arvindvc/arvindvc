@@ -1,0 +1,10 @@
+{
+  "name": "pii-shield",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser extension that redacts client PII before it reaches AI chat tools",
+  "scripts": {
+    "test": "node --test tests/detectors.test.js",
+    "test:e2e": "node --test tests/extension.e2e.js"
+  }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PII Shield – Settings</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<main>
+  <h1>🛡 PII Shield</h1>
+  <p class="sub">Strips client data out of text before it's pasted into AI chat tools. Detection runs entirely in this browser. Nothing is uploaded.</p>
+
+  <section>
+    <h2>Protection</h2>
+    <label class="row"><input type="checkbox" id="enabled"> <span>Protection on<small>Redact on paste in ChatGPT, Claude, Gemini, Copilot and Perplexity.</small></span></label>
+    <label class="row"><input type="checkbox" id="blockOnEnter"> <span>Block sending typed sensitive data<small>If someone types an SSN instead of pasting it, Enter is blocked until it's redacted.</small></span></label>
+    <label class="row"><input type="checkbox" id="rehydrate"> <span>Show real values in AI replies<small>Placeholders like [CLIENT_1] are swapped back on your screen only. The AI never sees the real value.</small></span></label>
+    <label class="row" style="display:block">Firm name (shown on the compliance report)
+      <input type="text" id="firmName" placeholder="e.g. Smith &amp; Co. CPAs">
+    </label>
+  </section>
+
+  <section>
+    <h2>What to detect</h2>
+    <div class="grid" id="detectors"></div>
+  </section>
+
+  <section>
+    <h2>Client names</h2>
+    <p class="muted" style="margin-top:0">One name per line: people, businesses, spouses or dependents. Add the variants you use, e.g. <code>Jane Doe</code> and <code>Doe, Jane</code>. The list stays in this browser.</p>
+    <textarea id="clientNames" placeholder="Jane Doe&#10;Doe, Jane&#10;Acme Holdings LLC"></textarea>
+    <div class="actions">
+      <label><button type="button" id="importBtn">Import CSV…</button><input type="file" id="csv" accept=".csv,.txt" hidden></label>
+      <span class="muted" id="nameCount"></span>
+    </div>
+  </section>
+
+  <div class="actions" style="margin:-4px 0 16px">
+    <button class="primary" id="save">Save settings</button><span class="saved" id="savedMsg"></span>
+  </div>
+
+  <section>
+    <h2>Try it</h2>
+    <textarea id="tryIn" style="min-height:90px" placeholder="Paste sample text here, e.g. Jane Doe SSN 123-45-6789, routing 021000021 account 4455667788"></textarea>
+    <pre class="out" id="tryOut"></pre>
+  </section>
+
+  <section>
+    <h2>Activity log</h2>
+    <div class="stats" id="stats"></div>
+    <table id="byType"></table>
+    <div class="actions">
+      <button class="primary" id="report">Open monthly compliance report</button>
+      <button id="exportCsv">Export log (CSV)</button>
+      <button id="clearLog">Clear log</button>
+    </div>
+    <p class="muted" style="margin-bottom:0">The log stores counts, site and time only. Never the redacted values.</p>
+  </section>
+</main>
+<script src="detectors.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
